@@ -5,6 +5,7 @@ const MESSAGES = {
   exp_cap: 'Daily EXP limit reached for this stage.',
   stage_locked: 'That stage is locked.',
   dead: 'You are dead and cannot study right now.',
+  starving: 'You are starving. Eat something first.',
   not_authenticated: 'Please sign in again.'
 }
 

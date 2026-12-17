@@ -33,5 +33,7 @@ route('get', '/applications', 'my_applications', (req) => ({ p_before: before(re
 route('post', '/applications', 'apply_job', (req, b) => ({ p_job: id(b.jobId), p_city: id(b.cityId) }))
 route('get', '/work', 'work_state')
 route('post', '/work/take', 'take_job', (req, b) => ({ p_app: int(b.applicationId, 1, Number.MAX_SAFE_INTEGER) }))
+route('post', '/gym/state', 'gym_state')
+route('post', '/gym/click', 'gym_click', (req, b) => ({ p_ex: int(b.exerciseId, 1, 100000), p_clicks: clicks(b.clicks) }))
 route('post', '/work/quit', 'quit_job', (req, b) => ({ p_emp: int(b.employmentId, 1, Number.MAX_SAFE_INTEGER) }))
 route('post', '/work/click', 'work_click', (req, b) => ({ p_emp: int(b.employmentId, 1, Number.MAX_SAFE_INTEGER), p_clicks: clicks(b.clicks) }))

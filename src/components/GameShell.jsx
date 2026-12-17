@@ -8,6 +8,7 @@ import Jobs from './Jobs.jsx'
 import Work from './Work.jsx'
 import Health from './Health.jsx'
 import Soon from './Soon.jsx'
+import Gym from './Gym.jsx'
 import Market from './Market.jsx'
 import Inventory from './Inventory.jsx'
 import '../styles/school.css'
@@ -28,7 +29,7 @@ export default function GameShell(props) {
       {view === 'health' && <Health onBack={back} />}
       {view === 'market' && <Market onBack={back} />}
       {view === 'inventory' && <Inventory onBack={back} />}
-      {view === 'gym' && <Soon title="Gym" onBack={back} />}
+      {view === 'gym' && <Gym onBack={back} />}
     </>
   )
 }
