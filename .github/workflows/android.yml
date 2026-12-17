@@ -30,6 +30,17 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
           VITE_ADMIN_EXIT_HASH: ${{ secrets.VITE_ADMIN_EXIT_HASH }}
       - run: npx cap sync android
+      - name: Use fixed signing key
+        env:
+          KS: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            mkdir -p ~/.android
+            echo "$KS" | base64 -d > ~/.android/debug.keystore
+            echo "Using the fixed key"
+          else
+            echo "WARNING: no keystore secret, using a temporary key"
+          fi
       - name: Set version
         run: |
           V=$(node -p "require('./package.json').version")
