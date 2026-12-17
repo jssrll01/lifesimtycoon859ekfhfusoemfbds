@@ -3,14 +3,14 @@ import { useSession } from '../lib/session.js'
 import { formatMoney } from '../utils/money.js'
 import { ageInDays, formatAge } from '../utils/age.js'
 import bg from '../assets/home-bg.jpg'
+import jobsImg from '../assets/btn-jobs.png'
+import workImg from '../assets/btn-work.png'
+import schoolImg from '../assets/btn-school.png'
+import healthImg from '../assets/btn-health.png'
+import walletImg from '../assets/btn-wallet.png'
 import '../styles/home.css'
 
 const ICONS = {
-  jobs: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>,
-  work: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></>,
-  school: <path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5" />,
-  health: <path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" />,
-  wallet: <><rect x="3" y="6" width="18" height="14" rx="2" /><path d="M3 10h18M16 15h2" /></>,
   out: <path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9" />
 }
 
@@ -23,11 +23,11 @@ function Icon({ name, size = 22 }) {
 }
 
 const NAV = [
-  ['jobs', 'Jobs'],
-  ['work', 'Work'],
-  ['school', 'Go to School'],
-  ['health', 'Health'],
-  ['wallet', 'Wallet']
+  ['jobs', 'Jobs', jobsImg],
+  ['work', 'Work', workImg],
+  ['school', 'Go to School', schoolImg],
+  ['health', 'Health', healthImg],
+  ['wallet', 'Wallet', walletImg]
 ]
 
 export default function HomeScreen({ onNav, onSignOut }) {
@@ -67,10 +67,9 @@ export default function HomeScreen({ onNav, onSignOut }) {
       </header>
       {error && !data && <p className="hs-err" role="status">{error}</p>}
       <nav className="hs-nav" aria-label="Main menu">
-        {NAV.map(([id, label]) => (
-          <button key={id} type="button" className={id === 'school' ? 'hs-btn main' : 'hs-btn'} onClick={() => onNav(id)}>
-            <Icon name={id} size={id === 'school' ? 28 : 22} />
-            <span>{label}</span>
+        {NAV.map(([id, label, img]) => (
+          <button key={id} type="button" className={id === 'school' ? 'hs-btn main' : 'hs-btn'} aria-label={label} onClick={() => onNav(id)}>
+            <img src={img} alt="" draggable="false" />
           </button>
         ))}
       </nav>

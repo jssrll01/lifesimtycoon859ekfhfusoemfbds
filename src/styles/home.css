@@ -13,7 +13,9 @@
 .hs-stat strong { font-size: 15px; }
 .hs-out { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #d4a94a; background: rgba(40, 30, 10, 0.7); color: #fde7a8; font-size: 14px; font-weight: 600; }
 .hs-err { position: absolute; z-index: 2; top: 64px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: #fca5a5; }
-.hs-nav { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 0 16px 10px; }
-.hs-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex: 1; max-width: 190px; min-height: 58px; border-radius: 12px; border: 1px solid #3a4f7a; background: rgba(15, 25, 48, 0.85); color: var(--text, #e6edf7); font-size: 13px; font-weight: 600; }
-.hs-btn.main { flex: 1.4; max-width: 240px; min-height: 68px; border-color: #d4a94a; background: rgba(60, 45, 12, 0.85); color: #fde7a8; font-size: 15px; }
+.hs-nav { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 0 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
+.hs-btn { flex: 1; min-width: 0; max-width: 175px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform 0.08s ease, filter 0.15s ease; }
+.hs-btn.main { flex: 1.45; max-width: 255px; }
+.hs-btn img { display: block; width: 100%; height: auto; pointer-events: none; }
+.hs-btn:active { transform: scale(0.95); filter: brightness(1.15); }
 .hs-btn:disabled { opacity: 0.5; }
