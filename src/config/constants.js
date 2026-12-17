@@ -2,7 +2,7 @@ export const CENTS_PER_COIN = 100
 export const COINS_PER_CASH = 100
 export const CASH_PER_BUNDLE = 100
 
-export const START = { balanceCents: 50, level: 0, exp: 0, ageDays: 0, inventory: [] }
+export const START = { balanceCents: 100, level: 0, exp: 0, ageDays: 0, inventory: [] }
 
 export const LEVEL_FIRST_EXP = 100
 export const LEVEL_GROWTH = 1.1

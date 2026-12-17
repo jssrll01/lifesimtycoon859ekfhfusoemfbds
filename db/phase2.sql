@@ -6,7 +6,7 @@ create table if not exists public.profiles (
   first_name text not null check (char_length(first_name) between 1 and 30),
   last_name text not null check (char_length(last_name) between 1 and 30),
   username text not null check (username ~ '^[a-z0-9_]{3,20}$'),
-  balance_cents bigint not null default 50 check (balance_cents >= 0),
+  balance_cents bigint not null default 100 check (balance_cents >= 0),
   level int not null default 0 check (level between 0 and 500),
   exp bigint not null default 0 check (exp >= 0),
   health int not null default 1000 check (health between 0 and 1000),
