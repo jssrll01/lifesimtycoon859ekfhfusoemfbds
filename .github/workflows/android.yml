@@ -30,6 +30,14 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
           VITE_ADMIN_EXIT_HASH: ${{ secrets.VITE_ADMIN_EXIT_HASH }}
       - run: npx cap sync android
+      - name: Set version
+        run: |
+          V=$(node -p "require('./package.json').version")
+          IFS=. read MA MI PA <<< "$V"
+          CODE=$((MA*10000 + MI*100 + PA))
+          sed -i -e "s/versionCode [0-9]*/versionCode $CODE/" -e 's/versionName .*/versionName "'"$V"'"/' android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+          echo "APP_VERSION=$V" >> "$GITHUB_ENV"
       - name: Build APK
         working-directory: android
         run: |
@@ -37,7 +45,7 @@ jobs:
           ./gradlew assembleDebug --no-daemon
       - name: Name the APK
         run: |
-          NAME="LifeSimTycoon-v1.0.${{ github.run_number }}"
+          NAME="LifeSimTycoon-v$APP_VERSION"
           mkdir -p out
           cp android/app/build/outputs/apk/debug/app-debug.apk "out/$NAME.apk"
           echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
