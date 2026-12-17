@@ -1,4 +1,5 @@
 -- Adds 200 jobs (ids 10001 to 10200). Safe to re-run.
+insert into public.jobs (id,name,fee_cents,chance_pct,req_skill_exp,req_level,req_age_days,task_clicks,task_minutes,salary_cents)
 with names(tier, pos, name) as (values
 (1,1,'Leaflet Distributor'),
 (1,2,'Dishwasher'),
@@ -256,7 +257,6 @@ base as (
          count(*) over () as c
   from public.jobs where id < 10001
 )
-insert into public.jobs (id,name,fee_cents,chance_pct,req_skill_exp,req_level,req_age_days,task_clicks,task_minutes,salary_cents)
 select 10000 + p.rn, p.name, b.fee_cents, b.chance_pct, b.req_skill_exp, b.req_level, b.req_age_days, b.task_clicks, b.task_minutes, b.salary_cents
 from picked p
 join base b on b.r = ((p.rn - 1) * b.c) / 200
