@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useIdle } from '../lib/idle.js'
 import { IDLE_MS } from '../config/kiosk.js'
-import Home from './Home.jsx'
+import HomeScreen from './HomeScreen.jsx'
 import School from './School.jsx'
 import Wallet from './Wallet.jsx'
 import Jobs from './Jobs.jsx'
@@ -17,16 +17,7 @@ export default function GameShell(props) {
   useIdle(IDLE_MS, back, view !== 'home')
   return (
     <>
-      <Home {...props} />
-      {view === 'home' && (
-        <>
-          <button type="button" className="sch-btn job-open" onClick={() => setView('jobs')}>Jobs</button>
-          <button type="button" className="sch-btn work-open" onClick={() => setView('work')}>Work</button>
-          <button type="button" className="sch-btn sch-open" onClick={() => setView('school')}>Go to School</button>
-          <button type="button" className="sch-btn health-open" onClick={() => setView('health')}>Health</button>
-          <button type="button" className="sch-btn wal-open" onClick={() => setView('wallet')}>Wallet</button>
-        </>
-      )}
+      {view === 'home' && <HomeScreen onNav={setView} onSignOut={props.onSignOut} />}
       {view === 'school' && <School onBack={back} />}
       {view === 'wallet' && <Wallet onBack={back} />}
       {view === 'jobs' && <Jobs onBack={back} />}

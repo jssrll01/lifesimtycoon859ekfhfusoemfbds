@@ -1,0 +1,19 @@
+.hs { position: absolute; inset: 0; overflow: hidden; background: #0b1220; }
+.hs-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+.hs::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(11, 18, 32, 0.75), transparent 22%, transparent 70%, rgba(11, 18, 32, 0.8)); }
+.hs-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 22px; padding: 8px 16px 8px 64px; }
+.hs-who { display: flex; flex-direction: column; min-width: 70px; }
+.hs-who strong { font-size: 16px; }
+.hs-who span { font-size: 12px; color: #93c5fd; }
+.hs-exp { display: flex; flex-direction: column; gap: 4px; width: 170px; }
+.hs-exp small, .hs-stat small { font-size: 11px; letter-spacing: 0.06em; color: var(--muted, #8fa0bd); }
+.hs-bar { height: 8px; border-radius: 6px; border: 1px solid var(--line, #24324d); background: rgba(11, 18, 32, 0.7); overflow: hidden; }
+.hs-bar div { height: 100%; background: var(--accent, #3b82f6); transition: width 0.4s ease; }
+.hs-stat { display: flex; flex-direction: column; }
+.hs-stat strong { font-size: 15px; }
+.hs-out { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #d4a94a; background: rgba(40, 30, 10, 0.7); color: #fde7a8; font-size: 14px; font-weight: 600; }
+.hs-err { position: absolute; z-index: 2; top: 64px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: #fca5a5; }
+.hs-nav { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 0 16px 10px; }
+.hs-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex: 1; max-width: 190px; min-height: 58px; border-radius: 12px; border: 1px solid #3a4f7a; background: rgba(15, 25, 48, 0.85); color: var(--text, #e6edf7); font-size: 13px; font-weight: 600; }
+.hs-btn.main { flex: 1.4; max-width: 240px; min-height: 68px; border-color: #d4a94a; background: rgba(60, 45, 12, 0.85); color: #fde7a8; font-size: 15px; }
+.hs-btn:disabled { opacity: 0.5; }

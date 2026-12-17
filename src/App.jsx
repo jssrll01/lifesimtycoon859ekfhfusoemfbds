@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import Gate from './components/Gate.jsx'
 import Home from './components/GameShell.jsx'
 import Auth from './components/Auth.jsx'
@@ -11,8 +12,10 @@ import { useSession } from './lib/session.js'
 import { logout } from './lib/auth.js'
 import { IDLE_MS } from './config/kiosk.js'
 
+const NATIVE = Capacitor.isNativePlatform()
+
 export default function App() {
-  const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(NATIVE)
   const [unlocked, setUnlocked] = useState(false)
   const [adminOpen, setAdminOpen] = useState(false)
   const [screen, setScreen] = useState('home')
@@ -26,6 +29,10 @@ export default function App() {
     await keepAwake()
     setStarted(true)
   }, [])
+
+  useEffect(() => {
+    if (NATIVE) start()
+  }, [start])
 
   const unlock = useCallback(async () => {
     disableKiosk()
@@ -55,7 +62,7 @@ export default function App() {
 
   return (
     <div className="app" data-screen={screen}>
-      {!started && !unlocked && <Gate onStart={start} />}
+      {!started && !unlocked && !NATIVE && <Gate onStart={start} />}
       {body}
       {started && !unlocked && <AdminExit onUnlock={unlock} onOpenChange={setAdminOpen} />}
       {unlocked && (
