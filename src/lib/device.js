@@ -1,9 +1,11 @@
+import { Capacitor } from '@capacitor/core'
+
 let lock = null
 let wantAwake = false
 let wired = false
 
 export function fullscreenSupported() {
-  return Boolean(document.documentElement.requestFullscreen)
+  return !Capacitor.isNativePlatform() && Boolean(document.documentElement.requestFullscreen)
 }
 
 export async function enterFullscreen() {

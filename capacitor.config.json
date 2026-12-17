@@ -1,0 +1,6 @@
+{
+  "appId": "com.lifesim.tycoon",
+  "appName": "LifeSim Tycoon",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
