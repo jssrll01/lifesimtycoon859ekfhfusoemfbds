@@ -85,14 +85,14 @@ export default function Captcha({ onToken, resetKey = 0 }) {
   return (
     <div className="captcha">
       <div className="cap-top">
-        <canvas ref={canvas} width={W} height={H} className="cap-img" aria-label="Captcha code" />
-        <button type="button" className="btn ghost small" onClick={refresh}>New code</button>
+        <span className="cap-frame"><canvas ref={canvas} width={W} height={H} className="cap-img" aria-label="Captcha code" /></span>
+        <button type="button" className="cap-new" aria-label="New code" onClick={refresh} />
       </div>
       <input
         className="cap-input"
         value={val}
         onChange={(e) => change(e.target.value)}
-        placeholder="Type the code above"
+        placeholder="TYPE THE CODE"
         maxLength={LEN}
         autoCapitalize="characters"
         autoComplete="off"

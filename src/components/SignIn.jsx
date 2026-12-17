@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Field from './Field.jsx'
 import Captcha, { captchaOk } from './Captcha.jsx'
 import CodeStep from './CodeStep.jsx'
-import { IconLogin } from './Icons.jsx'
+import { IconMail, IconKey } from './Icons.jsx'
 import { passwordAndPin, sendEmailCode } from '../lib/auth.js'
 import { isEmail, isPin } from '../utils/validate.js'
 
@@ -43,14 +43,14 @@ export default function SignIn({ go, notice, release }) {
     <form onSubmit={submit} autoComplete="off">
       {notice && <p className="notice">{notice}</p>}
       <div className="grid">
-        <Field label="Email address" type="email" value={email} onChange={setEmail} autoComplete="email" inputMode="email" className="span2" />
-        <Field label="Password" secret value={password} onChange={setPassword} autoComplete="current-password" />
-        <Field label="User PIN" secret value={pin} onChange={(v) => setPin(v.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="off" />
+        <Field label={<><IconMail /> Email address</>} placeholder="Enter email address..." type="email" value={email} onChange={setEmail} autoComplete="email" inputMode="email" className="span2" />
+        <Field label={<><IconKey /> Password</>} secret value={password} onChange={setPassword} autoComplete="current-password" />
+        <Field label="🛡 User PIN" secret value={pin} onChange={(v) => setPin(v.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="off" />
       </div>
       <Captcha onToken={setToken} resetKey={reset} />
       {msg && <p className="msg">{msg}</p>}
       <div className="row">
-        <button className="btn" type="submit" disabled={busy}><IconLogin />Sign in</button>
+        <button className="btn" type="submit" disabled={busy}>Sign in</button>
       </div>
       <div className="links">
         <button type="button" className="link" onClick={() => go('register')}>Create account</button>

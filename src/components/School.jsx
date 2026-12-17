@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import StageList from './StageList.jsx'
 import { useSchool } from '../hooks/useSchool.js'
+import '../styles/school-skin.css'
 
 export default function School({ onBack }) {
   const { data, error, waiting, tap, refresh } = useSchool()
@@ -16,7 +17,7 @@ export default function School({ onBack }) {
 
   if (!data) {
     return (
-      <div className="sch">
+      <div className="sch scp">
         {head}
         <p className="sch-msg" role="status">{error || 'Loading school...'}</p>
         {error && <button type="button" className="sch-btn" onClick={refresh}>Try again</button>}
@@ -33,8 +34,9 @@ export default function School({ onBack }) {
   const left = Math.max(0, data.clicks_left - waiting)
 
   return (
-    <div className="sch">
+    <div className="sch scp">
       {head}
+      <div className="scp-panel">
       <div className="sch-stats">
         <span>Clicks left <b>{left}/{data.daily_clicks}</b></span>
         <span>Skill EXP <b>{data.skill_exp}</b></span>
@@ -43,6 +45,7 @@ export default function School({ onBack }) {
       </div>
       <div className="sch-bar" role="progressbar" aria-label="Progress to next stage" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
         <div style={{ width: pct + '%' }} />
+      </div>
       </div>
       <p className="sch-next">{next ? 'Next unlock: ' + next.name + ' at ' + next.required_exp + ' EXP' : 'All stages unlocked'}</p>
       <button type="button" className="sch-study" disabled={left === 0} onClick={() => tap(id) && setPops((n) => n + 1)}>

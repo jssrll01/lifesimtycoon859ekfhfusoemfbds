@@ -5,11 +5,12 @@ export default function StageList({ stages, exp, allowed, active, busy, onPick }
         <button
           key={s.id}
           type="button"
-          className={s.id === active ? 'sch-stage on' : 'sch-stage'}
+          className={'sch-stage' + (s.id === active ? ' on' : '') + (exp < s.required_exp ? ' locked' : '')}
           aria-pressed={s.id === active}
           disabled={busy || !allowed.includes(s.id)}
           onClick={() => onPick(s.id)}
         >
+          <i className="scp-ico" aria-hidden="true" />
           <strong>{s.name}</strong>
           <small>{exp < s.required_exp ? 'Needs ' + s.required_exp + ' EXP' : s.clicks_per_group + ' clicks = ' + s.exp_per_group + ' EXP'}</small>
         </button>

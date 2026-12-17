@@ -3,6 +3,7 @@ import CityJobs from './CityJobs.jsx'
 import { Countries, Regions, Cities } from './MapPicker.jsx'
 import { useJobs } from '../hooks/useJobs.js'
 import '../styles/jobs.css'
+import '../styles/jobs-skin.css'
 
 const when = (v) => new Date(v).toLocaleString('en-PH', { timeZone: 'Asia/Manila', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 const LABEL = { pending: 'Pending', hired: 'Hired', rejected: 'Rejected', expired: 'Expired' }
@@ -29,7 +30,7 @@ export default function Jobs({ onBack }) {
   else view = <Countries onPick={(c) => setPlace({ ...START, country: c })} />
 
   return (
-    <div className="sch">
+    <div className="sch scj">
       <div className="sch-head">
         <button type="button" className="sch-btn" onClick={onBack}>Back</button>
         <h2>Jobs</h2>

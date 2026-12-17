@@ -1,0 +1,24 @@
+.sch.scp { gap: 2px; padding: 6px 12px; background: #0b1220 url('../assets/school-bg.jpg') center / cover no-repeat; color: #fff; }
+.scp > * { flex-shrink: 0; }
+.scp .sch-head { padding-left: 52px; gap: 0; }
+.scp .sch-head .sch-btn, .scp .sch-head h2 { display: flex; align-items: center; justify-content: center; height: 38px; margin: 0; border: 0; border-radius: 0; background: center / 100% 100% no-repeat; color: #fde7a8; font-weight: 700; }
+.scp .sch-head .sch-btn { width: 130px; padding: 0 0 0 18px; font-size: 15px; background-image: url('../assets/school-back.png'); }
+.scp .sch-head h2 { width: 170px; font-size: 18px; background-image: url('../assets/school-title.png'); }
+.scp-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: min(620px, 82vw, 150dvh); aspect-ratio: 6 / 1; background: url('../assets/school-panel.png') center / 100% 100% no-repeat; }
+.scp .sch-stats { gap: 2px 16px; font-size: 13px; }
+.scp .sch-bar { width: 82%; border-color: #d4a94a; background: #0b1220; }
+.scp .sch-bar div { background: linear-gradient(#a5f3fc, #22b8e0); }
+.scp .sch-next { display: flex; align-items: center; justify-content: center; width: min(370px, 70vw); aspect-ratio: 10 / 1; margin-top: -4px; background: url('../assets/school-ribbon.png') center / 100% 100% no-repeat; color: #3b2606; font-weight: 700; }
+.scp .sch-study { width: min(300px, 76dvh); min-height: 0; aspect-ratio: 4.3 / 1; border-radius: 0; background: url('../assets/school-button.png') center / 100% 100% no-repeat; color: #fde7a8; font-size: 18px; }
+.scp .sch-study:disabled { opacity: 1; }
+.scp .sch-study:disabled::after { content: ' \231B'; }
+.scp .sch-msg { min-height: 14px; text-shadow: 0 1px 3px #000; }
+.scp .sch-stages { flex-wrap: nowrap; gap: 8px; }
+.scp .sch-stage { align-items: center; justify-content: center; width: min(150px, 22vw, 33dvh); min-width: 0; aspect-ratio: 1.13; padding: 6px; border: 0; border-radius: 0; background: url('../assets/school-card-active.png') center / 100% 100% no-repeat; color: #fde7a8; }
+.scp .sch-stage.locked { background-image: url('../assets/school-card-locked.png'); }
+.scp .sch-stage.on { filter: drop-shadow(0 0 8px #ffd66b); }
+.scp .sch-stage:disabled { opacity: 1; }
+.scp .sch-stage strong { font-size: 14px; }
+.scp .sch-stage small { font-size: 11px; color: #e6edf7; }
+.scp-ico { width: 38%; aspect-ratio: 1; background: url('../assets/school-icon-book.png') center / contain no-repeat; }
+.scp .locked .scp-ico { background-image: url('../assets/school-icon-lock.png'); }

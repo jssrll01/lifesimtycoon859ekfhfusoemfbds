@@ -1,0 +1,21 @@
+.sch.scj { gap: 5px; padding: 6px 12px 12px; background: #0b1220 url('../assets/school-bg.jpg') center / cover no-repeat; color: #fff; }
+.scj > * { flex-shrink: 0; }
+.scj .sch-btn { border-color: #d4a94a; background: #152342; color: #fde7a8; font-weight: 700; }
+.scj .sch-head { padding-left: 52px; gap: 0; }
+.scj .sch-head .sch-btn, .scj .sch-head h2 { display: flex; align-items: center; justify-content: center; height: 38px; min-height: 0; margin: 0; border: 0; border-radius: 0; background: center / 100% 100% no-repeat; color: #fde7a8; }
+.scj .sch-head .sch-btn { width: 130px; padding: 0 0 0 18px; background-image: url('../assets/school-back.png'); }
+.scj .sch-head h2 { width: 170px; background-image: url('../assets/school-title.png'); }
+.scj .sch-next { padding: 3px 10px; border-radius: 8px; background: rgba(11, 18, 32, 0.75); }
+.scj .sch-next:empty { display: none; }
+.scj .sch-head .sch-next { margin-left: 10px; }
+.scj .sch-msg:empty, .scj .job-ok:empty { display: none; }
+.scj .job-tabs { gap: 14px; }
+.scj .job-tabs .sch-btn { width: 170px; height: 46px; padding: 0; border: 0; border-radius: 0; background: url('../assets/jobs-tab.png') center / 100% 100% no-repeat; }
+.scj .job-tabs .sch-btn.on { background-image: url('../assets/jobs-tab-active.png'); color: #fff; text-shadow: 0 1px 3px #3b2606; }
+.scj .map-grid { width: min(760px, 100%); gap: 4px 8px; }
+.scj .sch-btn.map-place { width: calc(25% - 6px); min-width: 0; min-height: 46px; padding: 3px 14px; border: 0; border-radius: 0; line-height: 1.15; font-size: 13px; color: #fff; background: url('../assets/jobs-place.png') center / 100% 100% no-repeat; }
+.scj .map-place small { font-size: 11px; color: #9fd8ff; }
+.scj .sch-btn.map-place:active { background-image: url('../assets/jobs-place-active.png'); text-shadow: 0 1px 3px #3b2606; }
+.scj .job-list { gap: 8px; }
+.scj .job { border: 2px solid #d4a94a; background: rgba(15, 27, 54, 0.92); box-shadow: inset 0 0 0 3px #152342, inset 0 0 0 4px #6f5a2a; padding: 10px 16px; }
+.scj .job-top { color: #fde7a8; }
