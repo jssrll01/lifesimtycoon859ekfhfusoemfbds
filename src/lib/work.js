@@ -6,7 +6,8 @@ const MESSAGES = {
   no_job: 'You do not have a job.',
   cycle_done: 'Task done. Come back when the next cycle starts.',
   bad_offer: 'That job offer is not available.',
-  already_employed: 'Quit your current job before taking a new one.'
+  max_jobs: 'You can hold up to 5 jobs.',
+  starving: 'You are starving. Eat something first.'
 }
 
 function fail(e) {
@@ -25,5 +26,5 @@ async function call(name, args) {
 
 export const loadWork = () => call('work_state')
 export const takeJob = (appId) => call('take_job', { p_app: appId })
-export const quitJob = () => call('quit_job')
-export const workClicks = (clicks) => call('work_click', { p_clicks: clicks })
+export const quitJob = (empId) => call('quit_job', { p_emp: empId })
+export const workClicks = (empId, clicks) => call('work_click', { p_emp: empId, p_clicks: clicks })
