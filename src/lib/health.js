@@ -6,4 +6,4 @@ async function call(name, args) {
   return data
 }
 
-export const loadHealth = () => call('health_state')
+export const loadHealth = () => call('vitals_state').catch(() => call('health_state'))

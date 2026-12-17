@@ -12,6 +12,17 @@ function left(ms) {
   return d + 'd ' + h + 'h ' + m + 'm ' + (s % 60) + 's'
 }
 
+function Stat({ label, value, tone }) {
+  return (
+    <>
+      <strong className="hp-num">{label} {value}/1000</strong>
+      <div className={'sch-bar ' + tone} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={1000}>
+        <div style={{ width: value / 10 + '%' }} />
+      </div>
+    </>
+  )
+}
+
 export default function Health({ onBack }) {
   const { data, error, refresh } = useHealth()
   const [now, setNow] = useState(Date.now())
@@ -56,6 +67,12 @@ export default function Health({ onBack }) {
         <div style={{ width: pct + '%' }} />
       </div>
       {!dead && <p className="sch-next">You are alive.</p>}
+      {!dead && data.hunger !== undefined && (
+        <>
+          <Stat label="Hunger" value={data.hunger} tone="hg-bar" />
+          <Stat label="Strength" value={data.strength} tone="st-bar" />
+        </>
+      )}
       {dead && (
         <div className="hp-dead" role="status">
           <strong>You are dead.</strong>
