@@ -19,3 +19,6 @@
 .hs-btn img { display: block; width: 100%; height: auto; pointer-events: none; }
 .hs-btn:active { transform: scale(0.95); filter: brightness(1.15); }
 .hs-btn:disabled { opacity: 0.5; }
+.hs-side { position: absolute; z-index: 3; right: 48px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+.hs-side button { width: 112px; min-height: 44px; border-radius: 10px; border: 1px solid #d4a94a; background: rgba(21, 35, 66, 0.9); color: #fde7a8; font-size: 14px; font-weight: 700; }
+.hs-side button:active { transform: scale(0.95); }
