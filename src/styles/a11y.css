@@ -1,0 +1,7 @@
+.sch { overscroll-behavior: contain; }
+.sch-head { padding-left: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .home { animation: none; }
+  .btn, .fill { transition: none; }
+  .btn:active { transform: none; }
+}

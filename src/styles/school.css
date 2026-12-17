@@ -1,0 +1,20 @@
+.sch { position: fixed; inset: 0; z-index: 5; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 16px; background: var(--bg, #0b1220); color: var(--text, #e5e7eb); }
+.sch-head { display: flex; align-items: center; gap: 12px; align-self: stretch; }
+.sch-head h2 { margin: 0; font-size: 18px; }
+.sch-btn { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line, #334155); background: var(--bg, #0b1220); color: var(--text, #e5e7eb); }
+.sch-open { position: fixed; z-index: 4; bottom: 12px; left: 50%; transform: translateX(-50%); }
+.sch-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 13px; }
+.sch-bar { width: min(420px, 90%); height: 10px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--line, #334155); overflow: hidden; }
+.sch-bar div { height: 100%; background: var(--accent, #60a5fa); transition: width 0.3s; }
+.sch-next, .sch-msg { margin: 0; font-size: 12px; }
+.sch-msg { min-height: 16px; color: #fca5a5; }
+.sch-study { position: relative; width: 200px; min-height: 80px; flex-shrink: 0; border: 0; border-radius: 18px; background: var(--accent, #60a5fa); color: #0b1220; font-size: 20px; font-weight: 700; touch-action: manipulation; user-select: none; }
+.sch-study:active { transform: scale(0.96); }
+.sch-study:disabled { opacity: 0.5; }
+.sch-pop { position: absolute; top: 4px; right: 10px; font-size: 12px; pointer-events: none; opacity: 0; animation: sch-pop 0.5s ease-out; }
+@keyframes sch-pop { from { opacity: 1; transform: translateY(8px); } to { opacity: 0; transform: translateY(-8px); } }
+.sch-stages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sch-stage { display: flex; flex-direction: column; min-width: 120px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line, #334155); background: transparent; color: var(--text, #e5e7eb); }
+.sch-stage.on { border-color: var(--accent, #60a5fa); border-width: 2px; }
+.sch-stage:disabled { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) { .sch-pop { animation: none; } .sch-bar div { transition: none; } .sch-study:active { transform: none; } }

@@ -1,0 +1,26 @@
+.sch { animation: m-screen 0.22s ease-out; }
+.job, .map-place, .wal-list li { animation: m-rise 0.25s ease-out backwards; }
+.job:nth-child(2), .map-place:nth-child(2), .wal-list li:nth-child(2) { animation-delay: 0.04s; }
+.job:nth-child(3), .map-place:nth-child(3), .wal-list li:nth-child(3) { animation-delay: 0.08s; }
+.job:nth-child(n+4), .map-place:nth-child(n+4), .wal-list li:nth-child(n+4) { animation-delay: 0.12s; }
+
+.sch-btn, .sch-stage { transition: scale 0.1s, border-color 0.2s, opacity 0.2s; }
+.sch-btn:active:not(:disabled), .sch-stage:active:not(:disabled) { scale: 0.95; }
+.sch-btn:focus-visible, .btn:focus-visible, .sch-stage:focus-visible, .sch-study:focus-visible { outline: 2px solid var(--accent, #60a5fa); outline-offset: 2px; }
+
+.sch-msg:not(:empty), .msg, .ferr { animation: m-shake 0.3s; }
+.job-ok:not(:empty), .cap-ok { animation: m-pop 0.3s ease-out; }
+.sch-next[role="status"] { animation: m-pulse 1.2s ease-in-out infinite; }
+.hp-dead { animation: m-pulse 2s ease-in-out infinite; }
+
+@keyframes m-screen { from { opacity: 0; translate: 0 8px; } }
+@keyframes m-rise { from { opacity: 0; translate: 0 10px; } }
+@keyframes m-shake { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+@keyframes m-pop { from { opacity: 0; scale: 0.9; } }
+@keyframes m-pulse { 50% { opacity: 0.55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sch, .job, .map-place, .wal-list li, .sch-msg:not(:empty), .msg, .ferr, .job-ok:not(:empty), .cap-ok, .sch-next[role="status"], .hp-dead { animation: none; }
+  .sch-btn, .sch-stage { transition: none; }
+  .sch-btn:active:not(:disabled), .sch-stage:active:not(:disabled) { scale: 1; }
+}
