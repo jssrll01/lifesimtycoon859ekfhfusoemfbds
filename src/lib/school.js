@@ -7,6 +7,7 @@ const MESSAGES = {
   dead: 'You are dead and cannot study right now.',
   starving: 'You are starving. Eat something first.',
   low_oxygen: 'Your oxygen is too low. Wait for it to recover.',
+  no_energy: 'You have no energy. Rest to recover it.',
   not_authenticated: 'Please sign in again.'
 }
 

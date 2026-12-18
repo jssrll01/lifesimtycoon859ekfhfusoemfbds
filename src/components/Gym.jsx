@@ -5,6 +5,7 @@ import '../styles/work.css'
 const MESSAGES = {
   starving: 'You are starving. Eat something first.',
   low_oxygen: 'Your oxygen is too low. Wait for it to recover.',
+  no_energy: 'You have no energy. Rest to recover it.',
   done_today: 'Already done today.',
   dead: 'You are dead and cannot train right now.'
 }

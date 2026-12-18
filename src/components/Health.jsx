@@ -23,6 +23,28 @@ function Stat({ label, value, tone, max = 1000 }) {
   )
 }
 
+function Effects({ list }) {
+  const [now, setNow] = useState(Date.now())
+  useEffect(() => {
+    if (!list.length) return undefined
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [list.length])
+  if (!list.length) return <p className="sch-next">No drugs or supplies active.</p>
+  return (
+    <>
+      <p className="sch-next">Active now</p>
+      <ul className="job-list">
+        {list.map((e) => (
+          <li className="job" key={e.name}>
+            <div className="job-top"><strong>{e.name}</strong><span>{left(new Date(e.ends_at).getTime() - now)}</span></div>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
 export default function Health({ onBack }) {
   const { data, error, refresh } = useHealth()
   const [now, setNow] = useState(Date.now())
@@ -77,6 +99,7 @@ export default function Health({ onBack }) {
               <p className="sch-next">Rest 30 minutes without working, studying or training to recover energy.</p>
               <Stat label="Oxygen" value={data.oxygen} tone="ox-bar" max={100} />
               <Stat label="Organs" value={data.organs} tone="or-bar" max={100} />
+              <Effects list={data.effects || []} />
             </>
           )}
         </>

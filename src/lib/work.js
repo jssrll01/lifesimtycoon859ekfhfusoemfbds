@@ -8,7 +8,8 @@ const MESSAGES = {
   bad_offer: 'That job offer is not available.',
   max_jobs: 'You can hold up to 5 jobs.',
   starving: 'You are starving. Eat something first.',
-  low_oxygen: 'Your oxygen is too low. Wait for it to recover.'
+  low_oxygen: 'Your oxygen is too low. Wait for it to recover.',
+  no_energy: 'You have no energy. Rest to recover it.'
 }
 
 function fail(e) {
