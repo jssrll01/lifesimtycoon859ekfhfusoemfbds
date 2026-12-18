@@ -43,5 +43,6 @@ route('post', '/bank/withdraw', 'bank_withdraw', (req, b) => ({ p_cents: int(b.c
 route('post', '/bank/borrow', 'bank_borrow', (req, b) => ({ p_cents: int(b.cents, 1, Number.MAX_SAFE_INTEGER) }))
 route('post', '/bank/repay', 'bank_repay', (req, b) => ({ p_cents: int(b.cents, 1, Number.MAX_SAFE_INTEGER) }))
 route('post', '/bank/exchange', 'bank_exchange')
+route('post', '/market/pay', 'pay_buy', (req, b) => ({ p_item: int(b.itemId, 1, 100000), p_qty: int(b.qty, 1, 99), p_source: ['wallet', 'savings', 'loan'].includes(b.source) ? b.source : 'wallet' }))
 route('post', '/work/quit', 'quit_job', (req, b) => ({ p_emp: int(b.employmentId, 1, Number.MAX_SAFE_INTEGER) }))
 route('post', '/work/click', 'work_click', (req, b) => ({ p_emp: int(b.employmentId, 1, Number.MAX_SAFE_INTEGER), p_clicks: clicks(b.clicks) }))

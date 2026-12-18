@@ -28,6 +28,7 @@ const ROUTES = {
   bank_borrow: (a) => post('/bank/borrow', { cents: a.p_cents }),
   bank_repay: (a) => post('/bank/repay', { cents: a.p_cents }),
   bank_exchange: () => post('/bank/exchange'),
+  pay_buy: (a) => post('/market/pay', { itemId: a.p_item, qty: a.p_qty, source: a.p_source }),
   quit_job: (a) => post('/work/quit', { employmentId: a.p_emp }),
   work_click: (a) => post('/work/click', { employmentId: a.p_emp, clicks: a.p_clicks })
 }

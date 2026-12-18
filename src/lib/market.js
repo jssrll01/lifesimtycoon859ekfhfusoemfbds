@@ -8,6 +8,9 @@ const MESSAGES = {
   not_food: 'You cannot eat this.',
   too_many: 'You cannot carry that many.',
   bad_qty: 'Pick 1 to 99.',
+  no_savings: 'Not enough in your savings.',
+  bank_held: 'The bank is holding your account. Repay your loan first.',
+  over_limit: 'That is above your loan limit.',
   already_active: 'That is already active.',
   not_usable: 'You cannot use this.'
 }
@@ -24,3 +27,4 @@ export const loadInventory = () => call('inventory_state')
 export const eatFood = (itemId) => call('inventory_eat', { p_item: itemId })
 export const loadPharmacy = () => call('pharmacy_state')
 export const takeItem = (itemId) => call('inventory_use', { p_item: itemId })
+export const payBuy = (itemId, qty, source) => call('pay_buy', { p_item: itemId, p_qty: qty, p_source: source })

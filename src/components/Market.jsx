@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { loadMarket, buyFood } from '../lib/market.js'
+import { loadMarket, payBuy } from '../lib/market.js'
+import PayPick from './PayPick.jsx'
 import { money } from '../utils/coins.js'
 import '../styles/market.css'
 
@@ -12,6 +13,7 @@ export default function Market({ onBack }) {
   const [qty, setQty] = useState(1)
   const [find, setFind] = useState('')
   const [busy, setBusy] = useState(false)
+  const [pay, setPay] = useState('wallet')
 
   const load = () => {
     setError('')
@@ -25,7 +27,7 @@ export default function Market({ onBack }) {
     setNote('')
     setError('')
     try {
-      const res = await buyFood(item.id, qty)
+      const res = await payBuy(item.id, qty, pay)
       setData((d) => ({ ...d, balance_cents: res.balance_cents }))
       setNote('Bought ' + qty + ' x ' + item.name + '.')
     } catch (e) {
@@ -56,6 +58,7 @@ export default function Market({ onBack }) {
             ))}
             <input type="search" placeholder="Search food" value={find} onChange={(e) => setFind(e.target.value)} aria-label="Search food" />
           </div>
+          <PayPick value={pay} onChange={setPay} />
           <ul className="mk-list">
             {items.map((i) => (
               <li key={i.id}>

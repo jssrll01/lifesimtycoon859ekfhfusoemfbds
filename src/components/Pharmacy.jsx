@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { loadPharmacy, buyFood } from '../lib/market.js'
+import { loadPharmacy, payBuy } from '../lib/market.js'
+import PayPick from './PayPick.jsx'
 import { money } from '../utils/coins.js'
 import '../styles/work.css'
 import '../styles/market.css'
@@ -12,6 +13,7 @@ export default function Pharmacy({ onBack }) {
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
+  const [pay, setPay] = useState('wallet')
 
   const load = () => {
     setError('')
@@ -25,7 +27,7 @@ export default function Pharmacy({ onBack }) {
     setNote('')
     setError('')
     try {
-      await buyFood(it.id, 1)
+      await payBuy(it.id, 1, pay)
       setData(await loadPharmacy())
       setNote('Bought ' + it.name + '. Use it from Inventory.')
     } catch (e) {
@@ -55,6 +57,7 @@ export default function Pharmacy({ onBack }) {
       {data && (
         <>
           <strong className="mk-bal">Balance {money(data.balance_cents)}</strong>
+          <PayPick value={pay} onChange={setPay} />
           <p className="sch-next">Using 2 or more drugs at once lowers health, oxygen and organs by 1% per hour.</p>
           {data.active.length > 0 && (
             <>
