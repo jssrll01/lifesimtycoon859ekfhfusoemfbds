@@ -23,6 +23,15 @@ function Stat({ label, value, tone, max = 1000 }) {
   )
 }
 
+function lifeLabel(v) {
+  if (v > 900) return 'Perfect'
+  if (v > 800) return 'Near perfect'
+  if (v > 700) return 'Balanced'
+  if (v > 500) return 'Fair'
+  if (v > 300) return 'Unhealthy'
+  return 'Critical'
+}
+
 function Effects({ list }) {
   const [now, setNow] = useState(Date.now())
   useEffect(() => {
@@ -99,6 +108,15 @@ export default function Health({ onBack }) {
               <p className="sch-next">Rest 30 minutes without working, studying or training to recover energy.</p>
               <Stat label="Oxygen" value={data.oxygen} tone="ox-bar" max={100} />
               <Stat label="Organs" value={data.organs} tone="or-bar" max={100} />
+              {data.lifestyle !== undefined && (
+                <>
+                  <Stat label="Lifestyle" value={data.lifestyle} tone="ls-bar" />
+                  <p className="sch-next">
+                    {lifeLabel(data.lifestyle)}
+                    {data.lifestyle > 800 ? ' | +1% energy, oxygen and strength bonus' : ''}
+                  </p>
+                </>
+              )}
               <Effects list={data.effects || []} />
             </>
           )}
