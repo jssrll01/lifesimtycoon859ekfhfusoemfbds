@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import loadingVideo from '../assets/loading_screen.mp4'
 import '../styles/loading-skin.css'
 
-const MODS = import.meta.glob('../assets/*.{png,jpg}', { eager: true })
+const MODS = import.meta.glob(['../assets/*.{png,jpg}', '!../assets/app-icon.png'], { eager: true })
 const IMAGES = Object.values(MODS).map((m) => m.default).filter(Boolean)
 const MIN_MS = 2500
 
