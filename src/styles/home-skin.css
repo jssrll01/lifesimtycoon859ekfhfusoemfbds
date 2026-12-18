@@ -1,0 +1,29 @@
+.hs .hs-side { right: 40px; gap: 8px; }
+.hs .hs-side .hs-sbtn {
+  position: relative;
+  display: block;
+  width: clamp(112px, 14vw, 150px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.hs .hs-side .hs-sbtn img { display: block; width: 100%; height: auto; pointer-events: none; }
+.hs .hs-side .hs-sbtn span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14%;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fde7a8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+.hs .hs-side .hs-sbtn:active { transform: scale(0.95); filter: brightness(1.15); }

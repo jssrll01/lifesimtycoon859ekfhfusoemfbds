@@ -8,7 +8,9 @@ import workImg from '../assets/btn-work.png'
 import schoolImg from '../assets/btn-school.png'
 import healthImg from '../assets/btn-health.png'
 import walletImg from '../assets/btn-wallet.png'
+import sideImg from '../assets/home-side-btn.png'
 import '../styles/home.css'
+import '../styles/home-skin.css'
 
 const ICONS = {
   out: <path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9" />
@@ -68,7 +70,10 @@ export default function HomeScreen({ onNav, onSignOut }) {
       {error && !data && <p className="hs-err" role="status">{error}</p>}
       <nav className="hs-side" aria-label="More menu">
         {[['market', 'Market'], ['pharmacy', 'Pharmacy'], ['bank', 'Bank'], ['inventory', 'Inventory'], ['gym', 'Gym']].map(([id, label]) => (
-          <button key={id} type="button" onClick={() => onNav(id)}>{label}</button>
+          <button key={id} type="button" className="hs-sbtn" onClick={() => onNav(id)}>
+            <img src={sideImg} alt="" draggable="false" />
+            <span>{label}</span>
+          </button>
         ))}
       </nav>
       <nav className="hs-nav" aria-label="Main menu">

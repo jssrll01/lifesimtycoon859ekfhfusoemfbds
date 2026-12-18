@@ -1,0 +1,20 @@
+.mkp{padding-bottom:16px}
+.mkp-panel{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(740px,94vw);padding:10px 14px 12px;border:1px solid rgba(212,169,74,.45);border-radius:12px;background:rgba(10,20,44,.72);backdrop-filter:blur(3px)}
+.mkp .mk-coin{display:inline-block;flex:none;width:16px;height:16px;margin-right:6px;border-radius:50%;border:1px solid #8a5a12;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c04a 45%,#b9801c)}
+.mkp .mk-bal{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:270px;height:42px;margin:0;padding:0 4px;border-style:solid;border-color:transparent;border-width:0 30px;border-image:url('../assets/market-balance-plate.png') 0 110 fill/0 30px/0 stretch;background:none;color:#fde7a8;font-size:17px}
+.mkp .mk-bal span{margin-right:8px;font-weight:600}
+.mkp .mk-bal b{font-weight:800}
+.mkp .mk-bar{justify-content:center;gap:8px;width:100%;margin:0}
+.mkp .mk-bar>span{color:#fde7a8;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000}
+.mkp .mk-bar button{box-sizing:border-box;height:30px;min-width:72px;min-height:0;padding:0 2px;border-style:solid;border-color:transparent;border-width:0 20px;border-radius:0;border-image:url('../assets/market-chip.png') 0 80 fill/0 20px/0 stretch;background:none;color:#fde7a8;font-size:13px;font-weight:700}
+.mkp .mk-bar button.on{border-image-source:url('../assets/market-chip-active.png');background:none;color:#3b2606}
+.mkp .mk-bar input{flex:1 1 170px;max-width:300px;box-sizing:border-box;height:30px;min-height:0;padding:0 10px 0 32px;border:1px solid #d4a94a;border-radius:8px;background:rgba(8,16,36,.9) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4a94a' stroke-width='2.5' stroke-linecap='round'><circle cx='10' cy='10' r='6'/><path d='M15 15l6 6'/></svg>") 10px center/14px no-repeat;color:#fde7a8;font-size:14px}
+.mkp .mk-bar input::placeholder{color:#94a3b8}
+.mkp .mk-list{width:100%;max-height:none;overflow:visible}
+.mkp .mk-list li{box-sizing:border-box;gap:10px;min-height:56px;margin:0 0 6px;padding:0 10px;border-style:solid;border-color:transparent;border-width:12px;border-image:url('../assets/market-row.png') 44 fill/12px/0 stretch;color:#fde7a8}
+.mkp .mk-name{font-size:15px;font-weight:700;line-height:1.15}
+.mkp .mk-name small{font-size:12px;font-weight:400;color:#cbd5e1;opacity:1}
+.mkp .mk-price{display:flex;align-items:center;font-size:14px;font-weight:700}
+.mkp .mk-list button{box-sizing:border-box;width:112px;height:34px;min-width:0;min-height:0;padding:0 0 2px;border-style:solid;border-color:transparent;border-width:0 22px;border-radius:0;border-image:url('../assets/market-buy.png') 0 80 fill/0 22px/0 stretch;background:none;color:#3b2606;font-size:15px;font-weight:800;text-shadow:0 1px 0 rgba(255,236,170,.6)}
+.mkp .mk-list button:disabled{opacity:.6;filter:grayscale(.5)}
+.mkp .mk-none{justify-content:center}

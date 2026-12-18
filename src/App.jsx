@@ -5,6 +5,7 @@ import Home from './components/GameShell.jsx'
 import Auth from './components/Auth.jsx'
 import AdminExit from './components/AdminExit.jsx'
 import RotateNotice from './components/RotateNotice.jsx'
+import LoadingScreen from './components/LoadingScreen.jsx'
 import { enableKiosk, disableKiosk } from './lib/kiosk.js'
 import { enterFullscreen, leaveFullscreen, lockLandscape, keepAwake, releaseAwake, fullscreenSupported } from './lib/device.js'
 import { useIdle } from './lib/idle.js'
@@ -20,6 +21,7 @@ export default function App() {
   const [adminOpen, setAdminOpen] = useState(false)
   const [screen, setScreen] = useState('home')
   const [resets, setResets] = useState(0)
+  const [loading, setLoading] = useState(true)
   const { session, ready, held } = useSession()
 
   const start = useCallback(async () => {
@@ -72,6 +74,7 @@ export default function App() {
         </div>
       )}
       <RotateNotice />
+      {loading && <LoadingScreen ready={ready} onDone={() => setLoading(false)} />}
     </div>
   )
 }
