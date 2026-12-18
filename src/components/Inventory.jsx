@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadInventory, eatFood } from '../lib/market.js'
+import { loadInventory, eatFood, takeItem } from '../lib/market.js'
 import '../styles/market.css'
 
 export default function Inventory({ onBack }) {
@@ -24,6 +24,20 @@ export default function Inventory({ onBack }) {
       const res = await eatFood(item.id)
       setData(res)
       setNote('Ate ' + item.name + '. Hunger ' + res.hunger + '/1000.')
+    } catch (e) {
+      setError(e.message)
+    }
+    setBusy(false)
+  }
+
+  async function useIt(item) {
+    if (busy) return
+    setBusy(true)
+    setNote('')
+    setError('')
+    try {
+      setData(await takeItem(item.id))
+      setNote('Used ' + item.name + '.')
     } catch (e) {
       setError(e.message)
     }
@@ -57,7 +71,9 @@ export default function Inventory({ onBack }) {
             <div className="inv-detail">
               <strong>{sel.name} x{sel.qty}</strong>
               {sel.kind === 'food' && <span>+{sel.hunger} hunger</span>}
+              {sel.summary && <span>{sel.summary}</span>}
               {sel.kind === 'food' && <button type="button" disabled={busy} onClick={() => eat(sel)}>Eat</button>}
+              {sel.kind !== 'food' && <button type="button" disabled={busy} onClick={() => useIt(sel)}>Use</button>}
             </div>
           )}
         </>

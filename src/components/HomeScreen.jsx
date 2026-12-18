@@ -67,7 +67,7 @@ export default function HomeScreen({ onNav, onSignOut }) {
       </header>
       {error && !data && <p className="hs-err" role="status">{error}</p>}
       <nav className="hs-side" aria-label="More menu">
-        {[['market', 'Market'], ['inventory', 'Inventory'], ['gym', 'Gym']].map(([id, label]) => (
+        {[['market', 'Market'], ['pharmacy', 'Pharmacy'], ['inventory', 'Inventory'], ['gym', 'Gym']].map(([id, label]) => (
           <button key={id} type="button" onClick={() => onNav(id)}>{label}</button>
         ))}
       </nav>

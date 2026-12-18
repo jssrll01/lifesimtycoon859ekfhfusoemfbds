@@ -20,6 +20,8 @@ const ROUTES = {
   take_job: (a) => post('/work/take', { applicationId: a.p_app }),
   gym_state: () => post('/gym/state'),
   gym_click: (a) => post('/gym/click', { exerciseId: a.p_ex, clicks: a.p_clicks }),
+  pharmacy_state: () => post('/pharmacy/state'),
+  inventory_use: (a) => post('/inventory/use', { itemId: a.p_item }),
   quit_job: (a) => post('/work/quit', { employmentId: a.p_emp }),
   work_click: (a) => post('/work/click', { employmentId: a.p_emp, clicks: a.p_clicks })
 }
