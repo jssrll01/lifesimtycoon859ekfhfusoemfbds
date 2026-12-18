@@ -5,3 +5,7 @@
 .hp-dead small { font-size: 12px; opacity: 0.85; }
 .hg-bar div { background: #fbbf24; }
 .st-bar div { background: #34d399; }
+
+.sch-bar.en-bar > div { background: #f2c230; }
+.sch-bar.ox-bar > div { background: #4fc3f7; }
+.sch-bar.or-bar > div { background: #b86be0; }

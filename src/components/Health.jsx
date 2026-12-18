@@ -12,12 +12,12 @@ function left(ms) {
   return d + 'd ' + h + 'h ' + m + 'm ' + (s % 60) + 's'
 }
 
-function Stat({ label, value, tone }) {
+function Stat({ label, value, tone, max = 1000 }) {
   return (
     <>
-      <strong className="hp-num">{label} {value}/1000</strong>
-      <div className={'sch-bar ' + tone} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={1000}>
-        <div style={{ width: value / 10 + '%' }} />
+      <strong className="hp-num">{label} {value}/{max}</strong>
+      <div className={'sch-bar ' + tone} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+        <div style={{ width: Math.floor((value * 100) / max) + '%' }} />
       </div>
     </>
   )
@@ -71,6 +71,14 @@ export default function Health({ onBack }) {
         <>
           <Stat label="Hunger" value={data.hunger} tone="hg-bar" />
           <Stat label="Strength" value={data.strength} tone="st-bar" />
+          {data.energy !== undefined && (
+            <>
+              <Stat label="Energy" value={data.energy} tone="en-bar" />
+              <p className="sch-next">Rest 30 minutes without working, studying or training to recover energy.</p>
+              <Stat label="Oxygen" value={data.oxygen} tone="ox-bar" max={100} />
+              <Stat label="Organs" value={data.organs} tone="or-bar" max={100} />
+            </>
+          )}
         </>
       )}
       {dead && (

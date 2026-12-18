@@ -8,7 +8,9 @@ create table if not exists public.items (
 );
 alter table public.items enable row level security;
 
-with g(bases, styles, vals) as (values
+insert into public.items (name, hunger, price_cents)
+select b || ' ' || s.name, v.val::int, (v.val::int + 1) / 2
+from (values
  ('Apple,Banana,Mango,Orange,Grape,Pineapple,Guava,Papaya,Melon,Peach',
   'Juice,Dried Snack,Jam,Fruit Cup,Salad', '8,10,12,14,20'),
  ('Cheese,Ham,Egg,Chocolate,Ube,Coconut,Tuna,Chicken,Strawberry,Butter',
@@ -25,10 +27,7 @@ with g(bases, styles, vals) as (values
   'Milk,Cookies,Ice Cream,Shake,Cake', '10,14,18,22,30'),
  ('Cheese,Barbecue,Garlic,Chili,Salted,Honey,Butter,Sour Cream,Seaweed,Pepper',
   'Crackers,Popcorn,Peanuts,Chips,Fries', '8,10,12,15,25')
-)
-insert into public.items (name, hunger, price_cents)
-select b || ' ' || s.name, v.val::int, (v.val::int + 1) / 2
-from g,
+) as g(bases, styles, vals),
   unnest(string_to_array(g.bases, ',')) b,
   unnest(string_to_array(g.styles, ',')) with ordinality s(name, i),
   unnest(string_to_array(g.vals, ',')) with ordinality v(val, i)
