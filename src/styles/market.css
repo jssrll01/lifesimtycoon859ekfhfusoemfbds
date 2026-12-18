@@ -13,3 +13,6 @@
 .inv-item { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #d4a94a; background: rgba(21, 35, 66, 0.9); color: #fde7a8; }
 .inv-item.on { background: #d4a94a; color: #152342; }
 .inv-detail { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+
+.bk-in { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid #d4a94a; background: rgba(21, 35, 66, 0.9); color: #fde7a8; font-size: 16px; }
+.bk-row { display: flex; flex-wrap: wrap; gap: 8px; }

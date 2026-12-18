@@ -22,6 +22,12 @@ const ROUTES = {
   gym_click: (a) => post('/gym/click', { exerciseId: a.p_ex, clicks: a.p_clicks }),
   pharmacy_state: () => post('/pharmacy/state'),
   inventory_use: (a) => post('/inventory/use', { itemId: a.p_item }),
+  bank_state: () => post('/bank/state'),
+  bank_deposit: (a) => post('/bank/deposit', { cents: a.p_cents }),
+  bank_withdraw: (a) => post('/bank/withdraw', { cents: a.p_cents }),
+  bank_borrow: (a) => post('/bank/borrow', { cents: a.p_cents }),
+  bank_repay: (a) => post('/bank/repay', { cents: a.p_cents }),
+  bank_exchange: () => post('/bank/exchange'),
   quit_job: (a) => post('/work/quit', { employmentId: a.p_emp }),
   work_click: (a) => post('/work/click', { employmentId: a.p_emp, clicks: a.p_clicks })
 }
