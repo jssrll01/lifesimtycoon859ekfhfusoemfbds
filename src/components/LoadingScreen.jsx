@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import loadingBg from '../assets/loading_bg.jpg'
 import '../styles/loading-skin.css'
 
 const MODS = import.meta.glob(['../assets/*.{png,jpg}', '!../assets/app-icon.png'], { eager: true })
 const IMAGES = Object.values(MODS).map((m) => m.default).filter(Boolean)
-const MIN_MS = 2500
+const MIN_MS = 3000
 
 export default function LoadingScreen({ ready, onDone }) {
   const [loaded, setLoaded] = useState(0)
@@ -44,7 +45,7 @@ export default function LoadingScreen({ ready, onDone }) {
 
   useEffect(() => {
     if (shown < 100) return undefined
-    const wait = Math.max(0, MIN_MS - (Date.now() - start.current)) + 300
+    const wait = Math.max(0, MIN_MS - 600 - (Date.now() - start.current))
     const a = setTimeout(() => setOut(true), wait)
     const b = setTimeout(() => done.current(), wait + 600)
     return () => { clearTimeout(a); clearTimeout(b) }
@@ -52,6 +53,7 @@ export default function LoadingScreen({ ready, onDone }) {
 
   return (
     <div className={'ld' + (out ? ' out' : '')} role="status" aria-live="polite">
+        <img className="ld-bg" src={loadingBg} alt="" />
       <div className="ld-shade" />
       <div className="ld-box">
         <div className="ld-row"><span>{slow && shown < 100 ? 'Checking your connection...' : 'Loading...'}</span><b>{shown}%</b></div>
