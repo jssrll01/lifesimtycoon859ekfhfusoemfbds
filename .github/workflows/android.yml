@@ -4,6 +4,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,3 +66,15 @@ jobs:
         with:
           name: ${{ env.APK_NAME }}
           path: out/${{ env.APK_NAME }}.apk
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="v$APP_VERSION"
+          FILE="out/$APK_NAME.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --title "LifeSim Tycoon $TAG" --notes "Android APK build $TAG" --target "$GITHUB_SHA"
+          fi
