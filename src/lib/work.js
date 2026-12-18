@@ -7,7 +7,8 @@ const MESSAGES = {
   cycle_done: 'Task done. Come back when the next cycle starts.',
   bad_offer: 'That job offer is not available.',
   max_jobs: 'You can hold up to 5 jobs.',
-  starving: 'You are starving. Eat something first.'
+  starving: 'You are starving. Eat something first.',
+  low_oxygen: 'Your oxygen is too low. Wait for it to recover.'
 }
 
 function fail(e) {

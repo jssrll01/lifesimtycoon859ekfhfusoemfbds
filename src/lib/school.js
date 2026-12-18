@@ -6,6 +6,7 @@ const MESSAGES = {
   stage_locked: 'That stage is locked.',
   dead: 'You are dead and cannot study right now.',
   starving: 'You are starving. Eat something first.',
+  low_oxygen: 'Your oxygen is too low. Wait for it to recover.',
   not_authenticated: 'Please sign in again.'
 }
 
